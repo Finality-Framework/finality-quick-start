@@ -1,0 +1,39 @@
+buildscript {
+    dependencies {
+        classpath files('libs/finality-gradle-1.0.0.jar')
+    }
+}
+
+plugins {
+    id 'java'
+}
+
+apply plugin: 'team.rainfall.finality.gradle'
+
+dependencies {
+    implementation files('libs/lumipatch-desktop-1.0.0.jar')
+}
+
+group = 'example.finality'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+finality {
+    name = 'Finality Quick Start'
+    id = 'quick-start'
+    version = project.version.toString()
+    description = 'A minimal Finality plugin project.'
+
+}
+
+repositories {
+    mavenCentral()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
