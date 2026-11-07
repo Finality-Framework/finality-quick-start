@@ -1,8 +1,11 @@
 # Finality Quick Start
 
+## Purpose
+
 This is the smallest example project for building a Finality plugin with
-`finality-gradle`. The plugin is carried as a JAR in `libs/`, so this project
-does not depend on the plugin source tree or a remote Maven repository.
+`finality-gradle`. It demonstrates an entry point plugin and a Mixin class, and
+keeps its dependencies as JARs in `libs/` so it can be built independently of the
+other source trees.
 
 ## Build
 
@@ -12,18 +15,11 @@ From this directory, run:
 ./gradlew packagePlugin
 ```
 
-The plugin archive is created at:
+The plugin archive is written to `build/plugins/quick-start-1.0.0.jar`. It
+contains the compiled plugin classes, `manifest.json`, and `patch.json` at the
+archive root. Classes annotated with `team.rainfall.lumipatch.Mixin` are added to
+`patch.json` automatically.
 
-```text
-build/plugins/quick-start-1.0.0.jar
-```
+## License
 
-The JAR contains compiled plugin classes, `manifest.json`, and `patch.json` at
-the archive root. Classes annotated with `team.rainfall.lumipatch.Mixin` are
-added to `patch.json` automatically; no `mixins` list is required in
-`build.gradle`. Explicit entries in `finality.mixins` are still supported.
-
-The source entry point is [QuickStartPlugin.java](src/main/java/example/finality/QuickStartPlugin.java).
-The example [QuickStartMixin.java](src/main/java/example/finality/QuickStartMixin.java)
-demonstrates automatic discovery. The `lumipatch-desktop` API JAR is kept in
-`libs/` so the example can be built independently.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
