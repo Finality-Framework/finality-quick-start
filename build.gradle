@@ -15,7 +15,7 @@ dependencies {
 }
 
 group = 'example.finality'
-version = '1.0.0'
+version = file('../VERSION').exists() ? file('../VERSION').text.trim() : '1.0.0'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
