@@ -1,6 +1,14 @@
 buildscript {
+    repositories {
+        mavenCentral()
+    }
+
     dependencies {
-        classpath files('libs/finality-gradle-1.0.0.jar')
+        if (file('../finality-gradle/settings.gradle').isFile()) {
+            classpath 'team.rainfall.finality:finality-gradle'
+        } else {
+            classpath files('libs/finality-gradle-1.0.0.jar')
+        }
     }
 }
 
@@ -9,10 +17,6 @@ plugins {
 }
 
 apply plugin: 'team.rainfall.finality.gradle'
-
-dependencies {
-    implementation files('libs/lumipatch-desktop-1.0.0.jar')
-}
 
 group = 'example.finality'
 version = file('../VERSION').exists() ? file('../VERSION').text.trim() : '1.0.0'
@@ -27,11 +31,21 @@ finality {
     id = 'quick-start'
     version = project.version.toString()
     description = 'A minimal Finality plugin project.'
-
 }
 
 repositories {
     mavenCentral()
+}
+
+def loaderBuild = gradle.includedBuilds.find { it.name == 'finality-loader' }
+def loaderJar = files('libs/finality-loader-1.0.0.jar')
+if (loaderBuild != null) {
+    loaderJar = files(new File(loaderBuild.projectDir, "build/libs/finality-loader-${version}.jar"))
+    loaderJar.builtBy(loaderBuild.task(':shadowJar'))
+}
+
+dependencies {
+    compileOnly loaderJar
 }
 
 tasks.withType(JavaCompile).configureEach {

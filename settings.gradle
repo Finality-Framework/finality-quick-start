@@ -1,1 +1,11 @@
 rootProject.name = 'finality-quick-start'
+
+if (file('../finality-gradle/settings.gradle').isFile()) {
+    includeBuild('../finality-gradle')
+}
+
+if (file('../finality-loader2/settings.gradle').isFile()) {
+    includeBuild('../finality-loader2') {
+        name = 'finality-loader'
+    }
+}

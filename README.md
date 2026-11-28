@@ -3,9 +3,12 @@
 ## Purpose
 
 This is the smallest example project for building a Finality plugin with
-`finality-gradle`. It demonstrates an entry point plugin and a Mixin class, and
-keeps its dependencies as JARs in `libs/` so it can be built independently of the
-other source trees.
+`finality-gradle`. It demonstrates an entry point plugin and a Mixin class.
+When available, it uses the sibling `finality-gradle` and `finality-loader2` directories as Gradle
+included builds. Gradle builds the packaging plugin from source and resolves
+the executable loader JAR, which includes Lumipatch, for compilation. At
+runtime the host supplies the loader and Lumipatch. A standalone checkout
+uses the bundled JARs in `libs/`.
 
 ## Build
 
